@@ -1,0 +1,34 @@
+# Android / Gradle
+*.iml
+.gradle/
+.kotlin/
+.gradle-validation/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# Android Studio
+.idea/
+
+# Logs y volcados
+*.log
+*.hprof
+hs_err_pid*.log
+replay_pid*.log
+
+# Documentación interna
+docs/
+
+# Firma y secretos
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+.env
+.env.*
+
+# Sistema
+.DS_Store
+Thumbs.db
