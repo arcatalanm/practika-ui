@@ -2,6 +2,8 @@ package com.example.practika.ui.screens.student
 import com.example.practika.ui.components.*
 import com.example.practika.ui.state.AppState
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -11,10 +13,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.practika.R
 
 @Composable fun HomeScreen(ui: AppState, photoUrl: String?, onPeople: () -> Unit, onReviews: () -> Unit) {
     val user = ui.user ?: return
@@ -30,9 +36,20 @@ import androidx.compose.ui.unit.sp
                         else -> "Tu comunidad educativa te espera."
                     }, color = Muted)
                 }
-                ProfileAvatar(photoUrl, user.nombreCompleto, 88.dp)
+                ProfileAvatar(photoUrl, user.nombreCompleto, 88.dp, mascot = true)
             }
         } }
+        item {
+            val hero = when (user.rol) {
+                "ESTUDIANTE" -> R.drawable.home_hero_estudiante
+                "PROFESOR" -> R.drawable.home_hero_profesor
+                "UTP" -> R.drawable.home_hero_utp
+                else -> R.drawable.home_hero_admin
+            }
+            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Sky)) {
+                Image(painterResource(hero), null, Modifier.fillMaxWidth().aspectRatio(16f / 9f), contentScale = ContentScale.Crop)
+            }
+        }
         if (user.rol == "ADMIN") item { AppCard(shape = RoundedCornerShape(24.dp)) {
             Text("Cuentas y secciones", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text("Crea usuarios (profesores, UTP y estudiantes), asígnales su sección y activa o desactiva cuentas.", color = Muted)
@@ -52,8 +69,8 @@ import androidx.compose.ui.unit.sp
                 Text("¿Qué aprenderemos hoy?", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Ink)
                 Text("Entra a Asignaturas y elige una materia para ver tus actividades y pruebas.", color = Muted)
             } }
-            item { AppCard(color = Color(0xFFFFF5D9), shape = RoundedCornerShape(24.dp)) { Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Icon(Icons.Rounded.Star, null, tint = Color(0xFF8A6219))
+            item { AppCard(color = Color(0xFFFFF5D9), shape = RoundedCornerShape(24.dp)) { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Image(painterResource(R.drawable.panda_feliz_logro), null, Modifier.size(48.dp), contentScale = ContentScale.Fit)
                 Text("Aprende a tu ritmo.\n¡Cada intento cuenta!", color = Color(0xFF78571A))
             } } }
         }

@@ -3,6 +3,10 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+kotlin {
+    jvmToolchain(21)
+}
+
 android {
     namespace = "com.example.practika"
     compileSdk {
@@ -21,7 +25,7 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("PRACTIKA_API_URL").orElse("http://127.0.0.1:8080/").get().trimEnd('/')}/\"")
+            buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("PRACTIKA_API_URL").orElse("http://10.0.2.2:8080/").get().trimEnd('/')}/\"")
         }
         release {
             buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("PRACTIKA_RELEASE_API_URL").orElse("https://api.practika.invalid/").get().trimEnd('/')}/\"")

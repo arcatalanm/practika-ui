@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.practika.R
 import com.example.practika.data.repository.*
 import com.example.practika.ui.components.*
 import com.example.practika.ui.forms.*
@@ -49,7 +50,8 @@ import com.example.practika.ui.viewmodel.PeopleViewModel
         item { Text("Lista de usuarios", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Ink) }
         if (people.isEmpty() && !ui.busy) item {
             EmptyCard(if (query.isBlank()) "Todavía no hay usuarios" else "No encontramos usuarios",
-                if (query.isBlank()) "Crea el primero para comenzar." else "Prueba con otro nombre, RUT o correo.")
+                if (query.isBlank()) "Crea el primero para comenzar." else "Prueba con otro nombre, RUT o correo.",
+                art = if (query.isBlank()) R.drawable.vacio_usuarios else R.drawable.vacio_resultados)
         }
         items(people, key = { it.text("run") }) { person ->
             var expanded by rememberSaveable { mutableStateOf(false) }

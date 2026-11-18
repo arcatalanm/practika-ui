@@ -1,6 +1,8 @@
 package com.example.practika.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,7 +16,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -42,10 +47,14 @@ val Sky=Color(0xFFDFEAFF)
 @Composable fun ActionButton(label: String, enabled: Boolean = true, onClick: () -> Unit) {
     Button(onClick,Modifier.fillMaxWidth().heightIn(min=56.dp),enabled=enabled,shape=RoundedCornerShape(6.dp)) { Text(label,fontSize=17.sp,fontWeight=FontWeight.ExtraBold) }
 }
-@Composable fun EmptyCard(title: String, subtitle: String = "") = AppCard {
-    Icon(Icons.Rounded.AutoStories,null,tint=Blue,modifier=Modifier.size(36.dp))
+@Composable fun EmptyCard(title: String, subtitle: String = "", @DrawableRes art: Int? = null, artHeight: Dp = 150.dp) = AppCard {
+    if (art != null) Image(painterResource(art), null, Modifier.fillMaxWidth().heightIn(max = artHeight), contentScale = ContentScale.Fit)
+    else Icon(Icons.Rounded.AutoStories,null,tint=Blue,modifier=Modifier.size(36.dp))
     Text(title,fontSize=21.sp,fontWeight=FontWeight.Bold)
     if(subtitle.isNotBlank()) Text(subtitle,color=Muted)
+}
+@Composable fun StateArt(@DrawableRes art: Int, maxHeight: Dp = 190.dp) {
+    Image(painterResource(art), null, Modifier.fillMaxWidth().heightIn(max = maxHeight), contentScale = ContentScale.Fit)
 }
 @Composable fun ExpandCard(title: String, subtitle: String = "", initial: Boolean = false, content: @Composable ColumnScope.()->Unit) {
     var open by rememberSaveable { mutableStateOf(initial) }

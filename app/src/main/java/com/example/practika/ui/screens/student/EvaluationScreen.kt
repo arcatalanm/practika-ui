@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.practika.R
 import com.example.practika.data.model.*
 import com.example.practika.ui.viewmodel.*
 
@@ -45,7 +46,7 @@ import com.example.practika.ui.viewmodel.*
     val progress by animateFloatAsState(if(total==0)0f else completed.toFloat()/total,label="Avance del intento")
     LazyColumn(state=listState,contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(20.dp)) {
         item { PageTitle(screen.item.titulo,screen.unitTitle) }
-        if(student && status==null) { item { if(!ui.busy)EmptyCard("No pudimos cargar tu intento","Usa Reintentar para volver a conectar.") };return@LazyColumn }
+        if(student && status==null) { item { if(!ui.busy)EmptyCard("No pudimos cargar tu intento","Usa Reintentar para volver a conectar.", art = R.drawable.error_timeout, artHeight = 130.dp) };return@LazyColumn }
         if(student && status!=null) {
             item { AppCard(color=if(completed==total&&total>0)Mint else Color.White) {
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text(if(ui.editing)"Tu avance" else "Trabajo enviado",fontSize=20.sp,fontWeight=FontWeight.Bold);Text("${if(total==0)0 else completed*100/total}%",fontSize=25.sp,fontWeight=FontWeight.Bold,color=Blue)}

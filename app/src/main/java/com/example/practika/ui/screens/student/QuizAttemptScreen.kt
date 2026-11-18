@@ -3,6 +3,7 @@ package com.example.practika.ui.screens.student
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,9 +24,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.practika.R
 import com.example.practika.data.model.*
 import com.example.practika.ui.components.MaterialContent
 import com.example.practika.ui.navigation.Screen
@@ -245,16 +249,14 @@ private fun TrueFalseCard(label: String, isTrue: Boolean, selected: Boolean, ena
 @Composable
 fun SubmitSuccessDialog(onDone: () -> Unit) {
     val done by rememberUpdatedState(onDone)
-    LaunchedEffect(Unit) { kotlinx.coroutines.delay(1800); done() }
+    LaunchedEffect(Unit) { kotlinx.coroutines.delay(2200); done() }
     androidx.compose.ui.window.Dialog(
         onDismissRequest = {},
         properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
     ) {
         Surface(shape = RoundedCornerShape(24.dp), color = Color.White) {
             Column(Modifier.padding(horizontal = 28.dp, vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(64.dp).background(QGreenBg, CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Rounded.Check, null, tint = QGreen, modifier = Modifier.size(32.dp))
-                }
+                Image(painterResource(R.drawable.exito_entrega), null, Modifier.size(156.dp), contentScale = ContentScale.Fit)
                 Text("¡Respuestas enviadas!", fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = QText)
                 Text("Puedes ver el estado de tu trabajo en la actividad.", color = QMuted, fontSize = 14.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }

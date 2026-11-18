@@ -22,7 +22,7 @@ fun UtpSubjectUnits(subject: Subject,ui: AppState,vm: SubjectsViewModel) {
     LazyColumn(contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
         item {SubjectBanner(subject.nombre)}
         item {Text("Unidades de aprendizaje",fontSize=18.sp,fontWeight=FontWeight.ExtraBold)}
-        if(units.isEmpty()&&!ui.busy) item {EmptyCard("Esta asignatura aún no tiene unidades","Crea la primera unidad para preparar sus preguntas.")}
+        if(units.isEmpty()&&!ui.busy) item {EmptyCard("Esta asignatura aún no tiene unidades","Crea la primera unidad para preparar sus preguntas.", art = subjectEmptyArt(subject.nombre))}
         itemsIndexed(units,key={_,unit->unit.unidad.id}) {index,unit->
             val accent=theme.accents[index%theme.accents.size]
             StudentUnitCard(index+1,unit.unidad.titulo,unit.unidad.descripcion.orEmpty(),accent,

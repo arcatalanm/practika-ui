@@ -23,21 +23,21 @@ class UtpContentApiTest {
             .addConverterFactory(GsonConverterFactory.create()).build().create(PractikaApi::class.java)
     }
 
-    @Test fun activityUploadUsesItsOwnRouteAndMultipartField() = runBlocking {
+    @Test fun questionUploadUsesItsOwnRouteAndMultipartField() = runBlocking {
         val api = api { request ->
             assertEquals("POST", request.method)
-            assertEquals("/api/v1/content/actividades/7/archivos", request.url.encodedPath)
+            assertEquals("/api/v1/content/preguntas/7/archivos", request.url.encodedPath)
             val buffer = Buffer(); request.body!!.writeTo(buffer)
             assertTrue(buffer.readUtf8().contains("name=\"archivo\""))
             """{"id":10,"tipo":"IMAGEN","contenidoUrl":"/api/v1/content/recursos/archivos/file","activo":true}"""
         }
         val file = MultipartBody.Part.createFormData("archivo", "imagen.jpg", byteArrayOf(1, 2).toRequestBody("image/jpeg".toMediaType()))
-        assertEquals("IMAGEN", api.uploadActivityFile(7, file).tipo)
+        assertEquals("IMAGEN", api.uploadQuestionFile(7, "IMAGEN", file).tipo)
     }
 
     @Test fun courseUnitsPreserveUnpublishedDraftsForTheEditor() = runBlocking {
         val api = api { request ->
-            assertEquals("/api/v1/content/cursos/7/unidades", request.url.encodedPath)
+            assertEquals("/api/v1/content/secciones/asignaturas/7/unidades", request.url.encodedPath)
             """[{"unidad":{"id":3,"idAsignatura":4,"titulo":"Unidad"},"actividades":[{"id":8,"titulo":"Borrador","estadoActivo":false,"preguntas":[]}],"pruebas":[]}]"""
         }
         val activity = api.units(7).single().actividades.single()

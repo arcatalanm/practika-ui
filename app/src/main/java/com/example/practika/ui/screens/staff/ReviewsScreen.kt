@@ -7,6 +7,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.practika.R
 import com.example.practika.data.model.*
 import com.example.practika.ui.components.*
 import com.example.practika.ui.forms.*
@@ -22,7 +23,7 @@ import com.example.practika.ui.viewmodel.ReviewsViewModel
             FilterChip(pendingOnly,{pendingOnly=true},label={Text("En revisión")})
             FilterChip(!pendingOnly,{pendingOnly=false},label={Text("Todos")})
         } }
-        if(deliveries.isEmpty()&&!ui.busy) item { EmptyCard("No hay entregas en esta lista") }
+        if(deliveries.isEmpty()&&!ui.busy) item { EmptyCard("No hay entregas en esta lista", art = R.drawable.vacio_resultados) }
         items(deliveries,key={it.id}) { delivery ->
             val title=delivery.tituloEvaluacion.ifBlank { "Evaluación ${delivery.idEvaluacionAsignada}" }
             val course=ui.courses.find { it.id==delivery.idCursoPortal }

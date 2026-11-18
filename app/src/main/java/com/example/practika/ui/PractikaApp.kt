@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.practika.R
 import com.example.practika.ui.viewmodel.*
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -57,6 +58,7 @@ import com.example.practika.ui.viewmodel.*
                 return
             }
             Column(Modifier.fillMaxSize().background(Paper).safeDrawingPadding().padding(24.dp),verticalArrangement=Arrangement.Center) {
+                StateArt(R.drawable.error_timeout)
                 PageTitle("Conectemos con tu aula",ui.error.orEmpty())
                 Spacer(Modifier.height(24.dp));ActionButton("Volver a conectar",!ui.busy){vm.retry()}
                 TextButton({vm.logout()},enabled=!ui.busy, shape = androidx.compose.foundation.shape.RoundedCornerShape(6.dp)){Text("Entrar con otra cuenta")}

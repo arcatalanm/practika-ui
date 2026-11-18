@@ -29,7 +29,7 @@ fun SectionSubjectScreen(ui: AppState, vm: CourseViewModel) {
         }
         item { PageTitle("Unidades de aprendizaje", "Selecciona las actividades o pruebas para tu sección.") }
         if (ui.units.isEmpty() && !ui.busy) item {
-            EmptyCard("Todavía no hay unidades", "UTP prepara las unidades y sus evaluaciones para esta asignatura.")
+            EmptyCard("Todavía no hay unidades", "UTP prepara las unidades y sus evaluaciones para esta asignatura.", art = subjectEmptyArt(course.asignatura))
         }
         items(ui.units, key = { it.unidad.id }) { unit ->
             LearningUnitCard(unit.unidad.titulo, unit.unidad.descripcion.orEmpty()) {

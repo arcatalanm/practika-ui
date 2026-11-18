@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ChevronRight
+import com.example.practika.R
 import com.example.practika.data.model.Subject
 import com.example.practika.ui.components.*
 import com.example.practika.ui.forms.editUnit
@@ -33,7 +34,7 @@ import com.example.practika.ui.viewmodel.*
                 }
             }
         }
-        if(ui.subjects.isEmpty()&&!ui.busy) item { EmptyCard("Todavía no hay asignaturas","Las asignaturas aparecerán aquí al configurar el establecimiento.") }
+        if(ui.subjects.isEmpty()&&!ui.busy) item { EmptyCard("Todavía no hay asignaturas","Las asignaturas aparecerán aquí al configurar el establecimiento.", art = R.drawable.vacio_contenido) }
     }
 }
 

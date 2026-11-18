@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.practika.R
 import com.example.practika.data.repository.*
 import com.example.practika.ui.viewmodel.*
 
@@ -25,7 +26,7 @@ import com.example.practika.ui.viewmodel.*
     LazyColumn(contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
         item { PageTitle(collectionTitle(kind),"${ui.collection.size} registros") }
         item { ActionButton("+ Crear",!ui.busy){vm.editEntity(kind)} }
-        if(ui.collection.isEmpty()&&!ui.busy)item { EmptyCard("Todavía no hay registros","Crea el primero para comenzar.") }
+        if(ui.collection.isEmpty()&&!ui.busy)item { EmptyCard("Todavía no hay registros","Crea el primero para comenzar.", art = R.drawable.vacio_contenido) }
         items(ui.collection) { item ->
             val title=when(kind){"usuarios"->item.text("nombreCompleto");"secciones"->item.text("nivelEducativo");"objetivos"->"${item.text("codigo")} · ${item.text("descripcion")}";else->item.text("nombre")}
             val id=item.text(if(kind=="usuarios")"run" else "id")

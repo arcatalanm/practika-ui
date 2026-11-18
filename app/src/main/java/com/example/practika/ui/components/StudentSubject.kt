@@ -1,5 +1,6 @@
 package com.example.practika.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -22,7 +23,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.annotation.DrawableRes
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
@@ -44,15 +44,40 @@ private val CardBorder = Color(0xFFE2E8F0)
 /** Colores y banner (en res/drawable-nodpi) de cada asignatura. */
 data class SubjectTheme(val from: Color, val to: Color, val edge: Color, val accents: List<Color>, @DrawableRes val banner: Int?)
 
+private fun normalizedSubject(name: String) =
+    Normalizer.normalize(name, Normalizer.Form.NFD).replace(Regex("\\p{M}"), "").lowercase(Locale.ROOT)
+
 fun subjectTheme(name: String): SubjectTheme {
-    val n = Normalizer.normalize(name, Normalizer.Form.NFD).replace(Regex("\\p{M}"), "").lowercase(Locale.ROOT)
-    val purple = Color(0xFF4F46E5); val orange = Color(0xFFF59E0B); val green = Color(0xFF059669); val teal = Color(0xFF0891B2)
+    val n = normalizedSubject(name)
+    val purple = Color(0xFF7C3AED); val orange = Color(0xFFF59E0B); val teal = Color(0xFF0891B2); val green = Color(0xFF22C55E)
     return when {
-        "matem" in n -> SubjectTheme(Color(0xFF059669), Color(0xFF06B6D4), Color(0xFF047857), listOf(green, orange, purple), R.drawable.banner_matematicas)
-        "leng" in n -> SubjectTheme(Color(0xFF4F46E5), Color(0xFF0EA5E9), Color(0xFF3730A3), listOf(purple, orange, green), R.drawable.banner_lenguaje)
-        "hist" in n || "geograf" in n -> SubjectTheme(Color(0xFF7C3AED), Color(0xFFEC4899), Color(0xFF5B21B6), listOf(purple, orange, teal), R.drawable.banner_historia)
-        "cien" in n -> SubjectTheme(Color(0xFF0D9488), Color(0xFF65A30D), Color(0xFF0F766E), listOf(teal, orange, purple), R.drawable.banner_ciencias)
-        else -> SubjectTheme(Color(0xFF2563EB), Color(0xFF0EA5E9), Color(0xFF1E40AF), listOf(Blue, orange, green), null)
+        "matem" in n -> SubjectTheme(Color(0xFF2563EB), Color(0xFF38BDF8), Color(0xFF1E40AF), listOf(Color(0xFF2563EB), orange, purple), R.drawable.asig_mate_banner)
+        "leng" in n -> SubjectTheme(Color(0xFFEC4899), Color(0xFFF9A8D4), Color(0xFFBE185D), listOf(Color(0xFFEC4899), orange, purple), R.drawable.asig_leng_banner)
+        "hist" in n || "geograf" in n -> SubjectTheme(Color(0xFFF59E0B), Color(0xFFFDE68A), Color(0xFFB45309), listOf(Color(0xFFF59E0B), Color(0xFFEF4444), teal), R.drawable.asig_hist_banner)
+        "cien" in n -> SubjectTheme(Color(0xFF22C55E), Color(0xFF86EFAC), Color(0xFF15803D), listOf(green, teal, purple), R.drawable.asig_cien_banner)
+        else -> SubjectTheme(Color(0xFF375CCE), Color(0xFF0EA5E9), Color(0xFF2947A3), listOf(Blue, orange, green), null)
+    }
+}
+
+fun subjectIcon(name: String): Int? {
+    val n = normalizedSubject(name)
+    return when {
+        "matem" in n -> R.drawable.asig_mate_icono
+        "leng" in n -> R.drawable.asig_leng_icono
+        "hist" in n || "geograf" in n -> R.drawable.asig_hist_icono
+        "cien" in n -> R.drawable.asig_cien_icono
+        else -> null
+    }
+}
+
+fun subjectEmptyArt(name: String): Int {
+    val n = normalizedSubject(name)
+    return when {
+        "matem" in n -> R.drawable.asig_mate_vacio
+        "leng" in n -> R.drawable.asig_leng_vacio
+        "hist" in n || "geograf" in n -> R.drawable.asig_hist_vacio
+        "cien" in n -> R.drawable.asig_cien_vacio
+        else -> R.drawable.vacio_contenido
     }
 }
 
@@ -62,7 +87,13 @@ fun SubjectBanner(name: String) {
     val shape = RoundedCornerShape(24.dp)
     Box(Modifier.fillMaxWidth().background(theme.edge, shape).padding(bottom = 5.dp)) {
         Box(Modifier.fillMaxWidth().clip(shape).background(Brush.linearGradient(listOf(theme.from, theme.to)))) {
-            theme.banner?.let { Image(painterResource(it), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop, alpha = 0.25f) }
+            theme.banner?.let { Image(painterResource(it), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
+            Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
+                0f to theme.edge.copy(alpha = 0.96f),
+                0.5f to theme.edge.copy(alpha = 0.78f),
+                0.78f to theme.edge.copy(alpha = 0.24f),
+                1f to Color.Transparent
+            )))
             Text(name, Modifier.padding(horizontal = 24.dp, vertical = 34.dp), color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
         }
     }

@@ -9,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.practika.R
 import com.example.practika.ui.components.*
 import com.example.practika.ui.state.AppState
 import com.example.practika.ui.viewmodel.CourseRosterViewModel
@@ -18,7 +19,7 @@ fun CourseRosterScreen(ui: AppState, vm: CourseRosterViewModel) {
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item { PageTitle((ui.screen as? com.example.practika.ui.navigation.Screen.SubjectRoster)?.subject?.nombre ?: ui.course?.asignatura.orEmpty(), "Profesores y estudiantes de la asignatura.") }
         if (ui.participants.isEmpty() && !ui.busy && ui.error == null) {
-            item { EmptyCard("Todavía no hay personas en esta lista") }
+            item { EmptyCard("Todavía no hay personas en esta lista", art = R.drawable.vacio_usuarios) }
         }
         items(ui.participants, key = { it.run }) { person ->
             AppCard {

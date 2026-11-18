@@ -28,7 +28,7 @@ import com.example.practika.ui.viewmodel.*
     LazyColumn(contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
         item { SubjectBanner(course.asignatura) }
         item { Text("Unidades de aprendizaje",fontSize=18.sp,fontWeight=FontWeight.ExtraBold) }
-        if(ui.units.isEmpty()) item { EmptyCard("Tu profe está preparando las unidades") }
+        if(ui.units.isEmpty()) item { EmptyCard("Tu profe está preparando las unidades", art = subjectEmptyArt(course.asignatura)) }
         itemsIndexed(ui.units,key={_,u->u.unidad.id}) { i,unit ->
             val accent=theme.accents[i % theme.accents.size]
             StudentUnitCard(i+1,unit.unidad.titulo,unit.unidad.descripcion.orEmpty(),accent,

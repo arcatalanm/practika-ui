@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.practika.R
 import com.example.practika.ui.components.*
 import com.example.practika.ui.forms.*
 import com.example.practika.ui.navigation.Screen
@@ -58,7 +59,7 @@ fun UnitContentScreen(screen: Screen.UnitContent, ui: AppState, vm: UnitContentV
                 }
             }
         }
-        if(evaluations.isEmpty()&&!ui.busy) item {EmptyCard("No hay contenido en esta lista",if(author) "Crea una actividad o una prueba para empezar." else "UTP está preparando el contenido de esta unidad.")}
+        if(evaluations.isEmpty()&&!ui.busy) item {EmptyCard("No hay contenido en esta lista",if(author) "Crea una actividad o una prueba para empezar." else "UTP está preparando el contenido de esta unidad.", art = R.drawable.vacio_contenido)}
         itemsIndexed(evaluations,key={_,pair->pair.second.idEvaluacion ?: "${pair.first}:${pair.second.id}"}) {index,(tests,evaluation)->
             AppCard(shape=RoundedCornerShape(16.dp),onClick={vm.open(Screen.EvaluationDetail(evaluation,tests,unit.unidad.titulo,index+1,unit.unidad.id))}) {
                 Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
