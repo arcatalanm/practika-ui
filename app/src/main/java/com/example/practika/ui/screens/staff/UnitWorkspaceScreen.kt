@@ -5,6 +5,8 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -14,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.practika.R
@@ -28,9 +31,12 @@ fun UnitContentScreen(screen: Screen.UnitContent, ui: AppState, vm: UnitContentV
     val picker=rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri->uri?.let {vm.uploadUnitImage(screen.id,it)} }
     val unit=ui.contentUnit?.takeIf {it.unidad.id==screen.id} ?: return
     val author=ui.user?.rol=="UTP"
-    var filter by rememberSaveable(screen.id) {mutableStateOf("TODAS")}
+    val courseId=screen.idCursoPortal
+    val teacher=ui.user?.rol=="PROFESOR" && courseId!=null
+    var filter by rememberSaveable(screen.id,courseId) {mutableStateOf("TODAS")}
     val evaluations=(unit.actividades.map {false to it}+unit.pruebas.map {true to it})
-        .filter { filter=="TODAS" || (it.first && filter=="PRUEBAS") || (!it.first && filter=="ACTIVIDADES") }
+        .filter { filter=="TODAS" || (it.first && filter=="PRUEBAS") || (!it.first && filter=="ACTIVIDADES") ||
+            (teacher && filter=="SELECCIONADAS" && it.second.idEvaluacion in ui.selectedEvaluationIds) }
         .sortedBy {it.second.titulo.lowercase()}
     LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
         item { Text("${screen.subject.nombre} / Unidad",color=Muted,style=MaterialTheme.typography.labelLarge) }
@@ -52,16 +58,47 @@ fun UnitContentScreen(screen: Screen.UnitContent, ui: AppState, vm: UnitContentV
             }
             item {Text("Ponle un nombre y continúa dentro para escribir las preguntas y agregar su apoyo.",color=Muted)}
         }
-        item {
-            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                listOf("TODAS" to "Todo","ACTIVIDADES" to "Actividades","PRUEBAS" to "Pruebas").forEach {(key,label)->
-                    FilterChip(filter==key,{filter=key},label={Text(label)})
+        if(teacher) item {
+            AppCard(shape=RoundedCornerShape(24.dp)) {
+                Text("Trabajo de la sección",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
+                val selectedCount=(unit.actividades+unit.pruebas).count {it.idEvaluacion in ui.selectedEvaluationIds}
+                Text("$selectedCount seleccionadas · ${unit.actividades.size} actividades · ${unit.pruebas.size} pruebas",color=Muted)
+                Text("Revisa las preguntas antes de seleccionar el contenido. Lo que selecciones quedará disponible para tus estudiantes.",color=Muted,
+                    style=MaterialTheme.typography.bodyMedium)
+                OutlinedButton({vm.open(Screen.CourseReviews(requireNotNull(courseId)))},enabled=!ui.busy,
+                    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp),shape=RoundedCornerShape(12.dp),
+                    colors=ButtonDefaults.outlinedButtonColors(containerColor=Color.White)) {
+                    Icon(Icons.Rounded.AssignmentTurnedIn,null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Revisar entregas de la sección")
                 }
             }
         }
-        if(evaluations.isEmpty()&&!ui.busy) item {EmptyCard("No hay contenido en esta lista",if(author) "Crea una actividad o una prueba para empezar." else "UTP está preparando el contenido de esta unidad.", art = R.drawable.vacio_contenido)}
+        item {
+            val filters=listOf("TODAS" to "Todo","ACTIVIDADES" to "Actividades","PRUEBAS" to "Pruebas")+
+                if(teacher) listOf("SELECCIONADAS" to "Seleccionadas") else emptyList()
+            LazyRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                items(filters,key={it.first}) {(key,label)->
+                    FilterChip(filter==key,{filter=key},label={Text(label)},
+                        colors=FilterChipDefaults.filterChipColors(containerColor=Color.White))
+                }
+            }
+        }
+        if(evaluations.isEmpty()&&!ui.busy) item {
+            EmptyCard(if(teacher && filter=="SELECCIONADAS") "Aún no seleccionas trabajo en esta unidad" else "No hay contenido en esta lista",
+                when {
+                    teacher && filter=="SELECCIONADAS" -> "Abre Todo y selecciona una actividad o prueba para tu sección."
+                    author -> "Crea una actividad o una prueba para empezar."
+                    filter!="TODAS" -> "Prueba con otro filtro para ver el contenido de esta unidad."
+                    else -> "UTP está preparando el contenido de esta unidad."
+                }, art = R.drawable.vacio_contenido)
+        }
         itemsIndexed(evaluations,key={_,pair->pair.second.idEvaluacion ?: "${pair.first}:${pair.second.id}"}) {index,(tests,evaluation)->
-            AppCard(shape=RoundedCornerShape(16.dp),onClick={vm.open(Screen.EvaluationDetail(evaluation,tests,unit.unidad.titulo,index+1,unit.unidad.id))}) {
+            if(teacher) TeacherEvaluationCard(evaluation,tests,evaluation.idEvaluacion in ui.selectedEvaluationIds,!ui.busy,
+                onOpen={vm.open(Screen.EvaluationDetail(evaluation,tests,unit.unidad.titulo,index+1,unit.unidad.id))},
+                onSelect={vm.selectEvaluation(requireNotNull(courseId),evaluation,true)},
+                onRemove={vm.selectEvaluation(requireNotNull(courseId),evaluation,false)})
+            else AppCard(shape=RoundedCornerShape(16.dp),onClick={vm.open(Screen.EvaluationDetail(evaluation,tests,unit.unidad.titulo,index+1,unit.unidad.id))}) {
                 Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                     Icon(if(tests) Icons.Rounded.Assignment else Icons.Rounded.EditNote,null,tint=Blue)
                     Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(5.dp)) {
@@ -70,14 +107,6 @@ fun UnitContentScreen(screen: Screen.UnitContent, ui: AppState, vm: UnitContentV
                         if(author) Text(if(evaluation.preguntas.isEmpty()) "Escribir primera pregunta" else "Continuar preparando",color=Blue,style=MaterialTheme.typography.labelLarge)
                     }
                     Icon(Icons.Rounded.ChevronRight,null,tint=Blue)
-                }
-                if(ui.user?.rol=="PROFESOR" && screen.idCursoPortal!=null) {
-                    val selected=evaluation.idEvaluacion in ui.selectedEvaluationIds
-                    Text(if(selected) "Disponible para la sección" else "Sin seleccionar",color=Muted)
-                    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                        TextButton({vm.selectEvaluation(screen.idCursoPortal,evaluation,true)},enabled=!ui.busy && evaluation.estadoActivo && evaluation.preguntas.isNotEmpty()) {Text(if(selected) "Actualizar versión" else "Usar en mi sección")}
-                        if(selected) TextButton({vm.selectEvaluation(screen.idCursoPortal,evaluation,false)},enabled=!ui.busy) {Text("Retirar")}
-                    }
                 }
             }
         }

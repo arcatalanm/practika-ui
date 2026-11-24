@@ -13,9 +13,15 @@ class CourseViewModel(context: ScreenContext) : ContentViewModel(context) {
         val units=async { if(user.rol=="PROFESOR") api.subjectUnits(c.idAsignatura) else api.units(screen.id) }
         val participants=async { api.courseRoster(screen.id) }
         val submissions=async { if(user.rol=="ESTUDIANTE") api.mySubmissions() else emptyList() }
+        val selected=async {
+            if(user.rol=="PROFESOR") api.list("api/v1/content/secciones/asignaturas/${screen.id}/seleccion")
+                .map { it.number("idEvaluacion") }.toSet() else emptySet()
+        }
         val loadedUnits=units.await()
         val loadedParticipants=participants.await()
         val submittedIds=submissions.await().mapNotNull { it.idEvaluacionAsignada }.toSet()
-        mutable.update { it.copy(course=c,units=loadedUnits,participants=loadedParticipants,submittedEvaluationIds=submittedIds) }
+        val selectedIds=selected.await()
+        mutable.update { it.copy(course=c,units=loadedUnits,participants=loadedParticipants,submittedEvaluationIds=submittedIds,
+            selectedEvaluationIds=selectedIds) }
     }
 }

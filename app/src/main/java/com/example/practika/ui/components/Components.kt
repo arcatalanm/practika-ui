@@ -56,9 +56,10 @@ val Sky=Color(0xFFDFEAFF)
 @Composable fun StateArt(@DrawableRes art: Int, maxHeight: Dp = 190.dp) {
     Image(painterResource(art), null, Modifier.fillMaxWidth().heightIn(max = maxHeight), contentScale = ContentScale.Fit)
 }
-@Composable fun ExpandCard(title: String, subtitle: String = "", initial: Boolean = false, content: @Composable ColumnScope.()->Unit) {
+@Composable fun ExpandCard(title: String, subtitle: String = "", initial: Boolean = false,
+    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(6.dp), content: @Composable ColumnScope.()->Unit) {
     var open by rememberSaveable { mutableStateOf(initial) }
-    AppCard {
+    AppCard(shape = shape) {
         Row(Modifier.fillMaxWidth().clickable { open=!open }.heightIn(min=48.dp),verticalAlignment=Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) { Text(title,fontSize=21.sp,fontWeight=FontWeight.Bold);if(subtitle.isNotBlank())Text(subtitle,color=Muted,fontSize=14.sp) }
             Icon(if(open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,if(open) "Cerrar $title" else "Abrir $title",tint=Blue)

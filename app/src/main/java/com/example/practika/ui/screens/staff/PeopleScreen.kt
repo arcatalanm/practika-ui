@@ -12,6 +12,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.practika.R
@@ -30,12 +31,14 @@ import com.example.practika.ui.viewmodel.PeopleViewModel
         item { PageTitle("Personas", "Asigna una sección a profesores y estudiantes.") }
         item {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = { vm.editEntity("usuarios") }, enabled = !ui.busy, modifier = Modifier.weight(1f).heightIn(min = 56.dp), shape = RoundedCornerShape(6.dp)) {
+                OutlinedButton(onClick = { vm.editEntity("usuarios") }, enabled = !ui.busy, modifier = Modifier.weight(1f).heightIn(min = 56.dp), shape = RoundedCornerShape(6.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White, disabledContainerColor = Color.White)) {
                     Icon(Icons.Rounded.Add, null)
                     Spacer(Modifier.width(8.dp))
                     Text("Crear usuario")
                 }
-                OutlinedButton({ vm.open(com.example.practika.ui.navigation.Screen.Collection("secciones")) }, modifier = Modifier.weight(1f).heightIn(min = 56.dp), shape = RoundedCornerShape(6.dp)) {
+                OutlinedButton({ vm.open(com.example.practika.ui.navigation.Screen.Collection("secciones")) }, modifier = Modifier.weight(1f).heightIn(min = 56.dp), shape = RoundedCornerShape(6.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White, disabledContainerColor = Color.White)) {
                     Text("Administrar secciones", textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
             }
@@ -45,7 +48,12 @@ import com.example.practika.ui.viewmodel.PeopleViewModel
                 placeholder = { Text("Buscar por nombre, RUT o correo") },
                 leadingIcon = { Icon(Icons.Rounded.Search, null) },
                 trailingIcon = { if (query.isNotEmpty()) IconButton({ query = "" }) { Icon(Icons.Rounded.Close, "Limpiar búsqueda") } },
-                shape = RoundedCornerShape(16.dp))
+                shape = RoundedCornerShape(16.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = Color.White,
+                    unfocusedContainerColor = Color.White,
+                    disabledContainerColor = Color.White,
+                    errorContainerColor = Color.White))
         }
         item { Text("Lista de usuarios", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Ink) }
         if (people.isEmpty() && !ui.busy) item {

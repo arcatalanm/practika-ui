@@ -22,13 +22,6 @@ class UnitContentViewModel(context: ScreenContext) : ContentViewModel(context) {
         mutable.update { it.copy(contentUnit = unit, selectedEvaluationIds=selected,objectiveLabels=objectives) }
     }
 
-    fun selectEvaluation(courseId: Int, evaluation: Evaluation, selected: Boolean) = action {
-        val id=evaluation.idEvaluacion ?: error("Actualiza el catálogo antes de seleccionar esta evaluación.")
-        val path="api/v1/content/secciones/asignaturas/$courseId/evaluaciones/$id/seleccionar"
-        if(selected) api.create(path,com.google.gson.JsonObject()) else api.delete(path)
-        context.refresh()
-        mutable.update { it.copy(message=if(selected) "Evaluación disponible para la sección." else "Evaluación retirada. Las entregas anteriores se conservan.") }
-    }
     fun uploadUnitImage(unitId: Int, uri: android.net.Uri) = action {
         requireForUser(state.value.user?.rol == "UTP") { "Solo UTP puede cambiar la imagen de la unidad." }
         val bytes = com.example.practika.core.media.ProfilePhoto.jpeg(context.application, uri) // JPEG de hasta 1024 px

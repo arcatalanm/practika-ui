@@ -3,6 +3,8 @@ package com.example.practika.ui.viewmodel
 import android.app.Application
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.practika.core.validation.requireForUser
+import com.example.practika.data.model.Evaluation
 import com.example.practika.data.repository.*
 import com.example.practika.ui.forms.FormSpec
 import com.example.practika.ui.navigation.Screen
@@ -56,4 +58,15 @@ open class ScreenViewModel(protected val context: ScreenContext) : ViewModel() {
 }
 
 /** Common editing actions shared by course, unit and evaluation screens. */
-open class ContentViewModel(context: ScreenContext) : ScreenViewModel(context)
+open class ContentViewModel(context: ScreenContext) : ScreenViewModel(context) {
+    fun selectEvaluation(courseId: Int, evaluation: Evaluation, selected: Boolean) = action {
+        requireForUser(state.value.user?.rol == "PROFESOR") {
+            "Solo el profesor selecciona el trabajo de su sección."
+        }
+        val id=evaluation.idEvaluacion ?: error("Actualiza el catálogo antes de seleccionar esta evaluación.")
+        val path="api/v1/content/secciones/asignaturas/$courseId/evaluaciones/$id/seleccionar"
+        if(selected) api.create(path,json()) else api.delete(path)
+        context.refresh()
+        mutable.update { it.copy(message=if(selected) "Evaluación disponible para la sección." else "Evaluación retirada. Las entregas anteriores se conservan.") }
+    }
+}

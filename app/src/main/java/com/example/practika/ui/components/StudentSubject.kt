@@ -113,9 +113,11 @@ fun UnitImage(unit: UnitInfo, repository: PractikaRepository, accent: Color) {
 fun StudentUnitCard(
     number: Int, title: String, description: String, accent: Color,
     image: @Composable () -> Unit,
+    summary: String? = null,
+    initiallyExpanded: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    var expanded by rememberSaveable { mutableStateOf(false) }
+    var expanded by rememberSaveable { mutableStateOf(initiallyExpanded) }
     val shape = RoundedCornerShape(24.dp)
     Column(
         Modifier.fillMaxWidth().clip(shape)
@@ -137,6 +139,7 @@ fun StudentUnitCard(
                 }
                 Text(title, color = Ink, fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.ExtraBold)
                 if (description.isNotBlank()) Text(description, color = Muted, fontSize = 13.sp, lineHeight = 18.sp)
+                summary?.let { Text(it, color = Ink, fontSize = 12.sp, lineHeight = 17.sp, fontWeight = FontWeight.SemiBold) }
             }
             Box(Modifier.size(40.dp).background(accent.copy(alpha = 0.12f), RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
                 Icon(if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = accent)
