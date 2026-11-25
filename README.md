@@ -1,5 +1,9 @@
 # Practika UI
 
+Para desarrollo local, inicia MySQL desde XAMPP y ejecuta `..\practika-backend\iniciar-backend.bat`. Cuando indique `Backend listo`, conecta el celular por USB (o inicia el emulador), ejecuta `.\Conectar-USB.bat` e instala la variante **debug**. La app usa `PRACTIKA_API_URL=http://127.0.0.1:8080/` de `gradle.properties`; `adb reverse` conecta ese puerto de Android al API Gateway del computador. El script comprueba que el Gateway exponga la ruta de login antes de crear el reenvío.
+
+Para verificar peticiones autenticadas desde el computador, ejecuta `..\practika-backend\comprobar-conexion.ps1 -Usuario ana.lagos@practika.local`; solicita la contraseña y consulta perfil, cursos, unidades y entregas a través del Gateway.
+
 Practika es una **app educativa** hecha en Android con **Kotlin y Jetpack Compose**. Reúne las actividades prácticas, las pruebas y el material de cada asignatura en un solo lugar, para que los estudiantes practiquen y aprendan a su ritmo, los profesores revisen, califiquen y acompañen, y el equipo UTP prepare el contenido. Es el cliente de Practika y consume el backend via peticiones HTTP a través del API Gateway con autenticación JWT.
 
 ## Qué hace
