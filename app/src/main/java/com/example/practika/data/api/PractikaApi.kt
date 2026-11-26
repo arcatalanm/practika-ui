@@ -5,6 +5,7 @@ import com.google.gson.JsonObject
 import retrofit2.http.*
 
 interface PractikaApi {
+    @GET("api/v1/content/tiempo") suspend fun weather(): WeatherInfo
     @POST suspend fun createEvaluation(@Url path: String, @Body body: JsonObject): AuthoringEvaluation
     @POST suspend fun createUnit(@Url path: String, @Body body: JsonObject): UnitInfo
     @POST suspend fun createQuestion(@Url path: String, @Body body: JsonObject): JsonObject

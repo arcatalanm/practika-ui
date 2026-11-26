@@ -9,7 +9,6 @@ import com.example.practika.ui.state.AppState
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
-/** Application navigation and session coordinator. Each screen owns its operations. */
 class PractikaViewModel(application: Application) : AndroidViewModel(application) {
     val repository = (application as PractikaApplication).repository
     private val history = mutableListOf<Screen>()
@@ -27,6 +26,7 @@ class PractikaViewModel(application: Application) : AndroidViewModel(application
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T = when (modelClass) {
             AuthViewModel::class.java -> AuthViewModel(context)
+            HomeViewModel::class.java -> HomeViewModel(context)
             ProfileViewModel::class.java -> ProfileViewModel(context)
             CoursesViewModel::class.java -> CoursesViewModel(context)
             CourseViewModel::class.java -> CourseViewModel(context)
@@ -41,6 +41,7 @@ class PractikaViewModel(application: Application) : AndroidViewModel(application
         } as T
     })
     val auth: AuthViewModel get() = provider[AuthViewModel::class.java]
+    val home: HomeViewModel get() = provider[HomeViewModel::class.java]
     val profile: ProfileViewModel get() = provider[ProfileViewModel::class.java]
     val courses: CoursesViewModel get() = provider[CoursesViewModel::class.java]
     val course: CourseViewModel get() = provider[CourseViewModel::class.java]
@@ -120,6 +121,7 @@ class PractikaViewModel(application: Application) : AndroidViewModel(application
     private suspend fun load(screen: Screen) {
         if (state.value.user == null) return
         when (screen) {
+            Screen.Home -> home.loadWeather()
             Screen.Courses -> courses.load()
             Screen.Profile -> profile.load()
             Screen.Subjects -> subjects.load()

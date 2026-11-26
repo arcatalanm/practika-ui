@@ -18,7 +18,6 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import okhttp3.Request
 
-/** Decode only the audio envelope. No playback, microphone access or server-side processing. */
 object AudioWaveformReader {
     suspend fun read(context: Context,repository: PractikaRepository,url: String): List<Float> {
         var temporary: File?=null

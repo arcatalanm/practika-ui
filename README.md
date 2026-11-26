@@ -8,6 +8,8 @@ Practika es una **app educativa** hecha en Android con **Kotlin y Jetpack Compos
 
 ## Qué hace
 
+- **Tiempo en el inicio**: temperatura actual y mínima y máxima del día para Antonio Varas 666, Providencia, mediante Open-Meteo. La tarjeta aparece al final del inicio y permite actualizar los datos.
+
 - **Practicar en la app**: actividades y pruebas por unidad, con intentos, avance visible y la revisión del profesor.
 - **Subir material de apoyo**: lecturas, imágenes, audio y archivos que acompañan las actividades y pruebas.
 - **Acompañar al estudiante**: el profesor elige qué trabajar con su sección, ve participantes, califica respuestas y autoriza nuevos intentos.

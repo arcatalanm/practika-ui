@@ -3,7 +3,6 @@ package com.example.practika.core.validation
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.contract
 
-/** Mensaje local aprobado para mostrarse en la interfaz; nunca usar textos del servidor. */
 class UserMessageException(message: String) : IllegalArgumentException(message)
 
 @OptIn(ExperimentalContracts::class)

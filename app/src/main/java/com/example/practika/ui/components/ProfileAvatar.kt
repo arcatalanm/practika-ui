@@ -20,7 +20,6 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.practika.R
 
-/** La silueta también aparece mientras carga la foto o si no se puede descargar. */
 @Composable
 fun ProfileAvatar(photoUrl: String?, name: String, size: Dp = 56.dp, mascot: Boolean = false) {
     Box(

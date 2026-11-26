@@ -6,6 +6,7 @@ import com.google.gson.JsonObject
 
 data class AppState(val restoring: Boolean = true, val user: User? = null, val busy: Boolean = false, val screen: Screen = Screen.Home,
     val error: String? = null, val message: String? = null, val courses: List<Course> = emptyList(), val course: Course? = null,
+    val weather: WeatherInfo? = null, val weatherLoading: Boolean = false, val weatherError: String? = null,
     val units: List<UnitDetail> = emptyList(), val participants: List<User> = emptyList(),
     val collection: List<JsonObject> = emptyList(),
     val submittedEvaluationIds: Set<Int> = emptySet(),

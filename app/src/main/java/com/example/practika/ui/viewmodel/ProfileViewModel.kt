@@ -13,11 +13,14 @@ class ProfileViewModel(context: ScreenContext) : ScreenViewModel(context) {
     suspend fun load() { val profile = api.me(); mutable.update { it.copy(user = profile) } }
     fun uploadPhoto(uri: android.net.Uri) = action {
         requireForUser(mutable.value.user != null) { "Inicia sesión para cambiar tu foto." }
-        val bytes = com.example.practika.core.media.ProfilePhoto.jpeg(context.application, uri)
-        val photo = MultipartBody.Part.createFormData("foto", "perfil.jpg", bytes.toRequestBody("image/jpeg".toMediaType()))
-        val user = api.profilePhoto(photo)
-        com.example.practika.core.media.ProfilePhoto.clearCache(context.application)
-        mutable.update { it.copy(user=user, message="Foto de perfil actualizada.") }
+        try {
+            val bytes = com.example.practika.core.media.ProfilePhoto.jpeg(context.application, uri)
+            val photo = MultipartBody.Part.createFormData("foto", "perfil.jpg", bytes.toRequestBody("image/jpeg".toMediaType()))
+            val user = api.profilePhoto(photo)
+            mutable.update { it.copy(user=user, message="Foto de perfil actualizada.") }
+        } finally {
+            com.example.practika.core.media.ProfilePhoto.clearCache(context.application)
+        }
     }
 
 

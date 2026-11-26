@@ -1,6 +1,5 @@
 package com.example.practika.data.repository
 
-import com.example.practika.core.diagnostics.TechnicalLog
 import com.google.gson.JsonObject
 import retrofit2.HttpException
 import com.example.practika.core.validation.UserMessageException
@@ -15,7 +14,6 @@ fun json(vararg values: Pair<String,Any?>): JsonObject = JsonObject().apply { va
 private const val GENERIC_MESSAGE = "Algo salió mal. Por favor, inténtalo más tarde."
 
 fun Throwable.userMessage(): String {
-    TechnicalLog.failure("Error mostrado al usuario", this)
     return when (this) {
         is UserMessageException -> message ?: GENERIC_MESSAGE
         is HttpException -> when (code()) {

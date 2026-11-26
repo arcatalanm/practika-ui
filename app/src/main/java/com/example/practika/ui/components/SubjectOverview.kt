@@ -18,7 +18,6 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-// Reserved for the identifying images that will be supplied later.
 @Composable
 fun SubjectImageSpace(modifier: Modifier = Modifier) {
     Box(modifier.aspectRatio(1f).background(Color.White, RoundedCornerShape(4.dp))

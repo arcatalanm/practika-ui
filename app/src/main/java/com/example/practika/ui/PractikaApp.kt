@@ -82,7 +82,7 @@ import com.example.practika.ui.viewmodel.*
                 when(val screen=ui.screen) {
                     Screen.Home -> HomeScreen(ui, vm.repository.mediaUrl(ui.user?.imgPerfil),
                         onPeople = { vm.open(Screen.Collection("usuarios"), root = true) },
-                        onReviews = { vm.open(Screen.Reviews) })
+                        onReviews = { vm.open(Screen.Reviews) }, onWeatherRefresh = { vm.home.loadWeather() })
                     Screen.Courses -> CoursesScreen(ui,vm.courses)
                     Screen.Profile -> ProfileScreen(ui,vm.profile)
                     is Screen.CourseDetail -> CourseScreen(ui,vm.course)

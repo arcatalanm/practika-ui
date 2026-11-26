@@ -27,7 +27,6 @@ object QuestionCapture {
     }
 }
 
-/** Foreground-only recorder. The composable owner stops it when the activity leaves the foreground. */
 class QuestionAudioRecorder(private val context: Context,
     private val onFinished: (Uri)->Unit,private val onState: (Boolean)->Unit,private val onError: (String)->Unit) {
     var recording by mutableStateOf(false)

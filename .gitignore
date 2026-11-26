@@ -3,6 +3,7 @@
 .gradle/
 .kotlin/
 .gradle-validation/
+.run/
 build/
 captures/
 .externalNativeBuild/
@@ -17,6 +18,10 @@ local.properties
 *.hprof
 hs_err_pid*.log
 replay_pid*.log
+*.bak
+*.tmp
+*.apk
+*.apk.idsig
 
 # Documentación interna
 docs/

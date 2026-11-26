@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.practika.R
 
-@Composable fun HomeScreen(ui: AppState, photoUrl: String?, onPeople: () -> Unit, onReviews: () -> Unit) {
+@Composable fun HomeScreen(ui: AppState, photoUrl: String?, onPeople: () -> Unit, onReviews: () -> Unit, onWeatherRefresh: () -> Unit) {
     val user = ui.user ?: return
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
         item { AppCard(color = Sky, shape = RoundedCornerShape(24.dp)) {
@@ -74,6 +74,7 @@ import com.example.practika.R
                 Text("Aprende a tu ritmo.\n¡Cada intento cuenta!", color = Color(0xFF78571A))
             } } }
         }
+        item { WeatherCard(ui.weather, ui.weatherLoading, ui.weatherError, onWeatherRefresh) }
     }
 }
 

@@ -12,7 +12,6 @@ import com.example.practika.ui.state.AppState
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
-/** Shared session, navigation and feedback; screen logic belongs to each ViewModel. */
 class ScreenContext(
     val application: Application,
     val repository: PractikaRepository,
@@ -57,7 +56,6 @@ open class ScreenViewModel(protected val context: ScreenContext) : ViewModel() {
     fun confirmDelete(label: String, path: String) = showForm(FormSpec("¿Eliminar $label?", emptyList()) { api.delete(path) })
 }
 
-/** Common editing actions shared by course, unit and evaluation screens. */
 open class ContentViewModel(context: ScreenContext) : ScreenViewModel(context) {
     fun selectEvaluation(courseId: Int, evaluation: Evaluation, selected: Boolean) = action {
         requireForUser(state.value.user?.rol == "PROFESOR") {

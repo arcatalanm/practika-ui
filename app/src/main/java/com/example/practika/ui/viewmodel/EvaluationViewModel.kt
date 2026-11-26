@@ -157,7 +157,7 @@ class EvaluationViewModel(context: ScreenContext) : ContentViewModel(context) {
         if(effective.item.idEvaluacion==null) body.addProperty(if(effective.test) "idPrueba" else "idActividad",effective.item.id)
         val id=if(draft.existing==null) api.createQuestion(path,body).number("id")
             else draft.existing.id.also { api.update("$path/$it",body) }
-        // Remember the saved question before uploading: a failed attachment must never create a second question on retry.
+        // Conserva el ID para reintentar archivos sin duplicar la pregunta.
         mutable.update {it.copy(questionEditor=draft.copy(existing=draft.existing ?: Question(id=id)),focusedQuestionId=id)}
         context.refresh()
         val saved=(state.value.screen as? Screen.EvaluationDetail)?.item?.preguntas?.firstOrNull {it.id==id}

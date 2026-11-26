@@ -33,6 +33,7 @@ fun ProfileScreen(ui: AppState, vm: ProfileViewModel) {
 
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
         if (saved) photoUri?.let { vm.uploadPhoto(Uri.parse(it)) }
+        else ProfilePhoto.clearCache(context)
         photoUri = null
     }
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -86,6 +87,7 @@ fun ProfileScreen(ui: AppState, vm: ProfileViewModel) {
                             photoUri = uri.toString()
                             camera.launch(uri)
                         }.onFailure {
+                            ProfilePhoto.clearCache(context)
                             photoUri = null
                             vm.reportError("No se pudo abrir la cámara. Puedes elegir una foto de la galería.")
                         }

@@ -20,7 +20,6 @@ import kotlinx.coroutines.withContext
 
 private val Context.sessionDataStore by preferencesDataStore("practika_session", corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() })
 
-/** Keeps the login token encrypted with the Android Keystore. */
 class SessionStore(private val context: Context) {
     private val ordinaryKey = stringPreferencesKey("encrypted_token")
     private val mutex = Mutex()
@@ -49,7 +48,6 @@ class SessionStore(private val context: Context) {
 
     suspend fun restore() = withContext(Dispatchers.IO) { mutex.withLock {
         val value = context.sessionDataStore.data.first()[ordinaryKey]
-        // Drop retired session preferences. Previously protected sessions sign in again.
         context.sessionDataStore.edit { preferences ->
             preferences.asMap().keys.filter { it != ordinaryKey }.forEach { preferences.remove(it) }
         }

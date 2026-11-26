@@ -36,7 +36,6 @@ import com.example.practika.ui.navigation.Screen
 import com.example.practika.ui.state.AppState
 import com.example.practika.ui.viewmodel.EvaluationViewModel
 
-// Colores tomados de las imágenes
 private val QBlue = Color(0xFF0284C7)
 private val QBlueLight = Color(0xFFE0F2FE)
 private val QBlueBorder = Color(0xFFBAE6FD)

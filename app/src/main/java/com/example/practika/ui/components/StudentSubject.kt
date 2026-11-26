@@ -41,7 +41,6 @@ import java.util.Locale
 
 private val CardBorder = Color(0xFFE2E8F0)
 
-/** Colores y banner (en res/drawable-nodpi) de cada asignatura. */
 data class SubjectTheme(val from: Color, val to: Color, val edge: Color, val accents: List<Color>, @DrawableRes val banner: Int?)
 
 private fun normalizedSubject(name: String) =
@@ -99,7 +98,6 @@ fun SubjectBanner(name: String) {
     }
 }
 
-/** Imagen de la unidad: viene del backend (imgUnidad). Si no hay, muestra un icono con el color de la unidad. */
 @Composable
 fun UnitImage(unit: UnitInfo, repository: PractikaRepository, accent: Color) {
     val url = repository.mediaUrl(unit.imgUnidad)
