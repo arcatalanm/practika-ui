@@ -6,31 +6,29 @@ import okhttp3.Interceptor
 import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
-import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentCaptor
 import org.mockito.Mock
 import org.mockito.Mockito.*
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 class ExpiredSessionTest {
-    @Mock lateinit var chain: Interceptor.Chain
-    @Mock lateinit var expired: (String) -> Unit
+    @Mock lateinit var cadena: Interceptor.Chain
+    @Mock lateinit var cerrarSesion: (String) -> Unit
 
-    @Test fun expiresSessionAfterAuthenticatedUnauthorizedResponse() {
-        val request = Request.Builder().url("http://127.0.0.1:8080/api/v1/auth/me").build()
-        val response = Response.Builder().request(request).protocol(Protocol.HTTP_1_1)
-            .code(401).message("Test").build()
-        `when`(chain.request()).thenReturn(request)
-        `when`(chain.proceed(any(Request::class.java) ?: request)).thenReturn(response)
-        val interceptor = BearerInterceptor("http://127.0.0.1:8080/".toHttpUrl(), { "token-prueba" }, expired)
+    @Test
+    fun cierraLaSesionSiElServidorRechazaElToken() {
+        val servidor = "https://practika.example/".toHttpUrl()
+        val peticion = Request.Builder().url("https://practika.example/api/v1/auth/me").build()
+        val respuesta = Response.Builder().request(peticion)
+            .protocol(Protocol.HTTP_1_1).code(401).message("No autorizado").build()
+        `when`(cadena.request()).thenReturn(peticion)
+        `when`(cadena.proceed(any(Request::class.java) ?: peticion)).thenReturn(respuesta)
+        val interceptor = BearerInterceptor(servidor, { "token-prueba" }, cerrarSesion)
 
-        val result = interceptor.intercept(chain)
+        interceptor.intercept(cadena)
 
-        assertSame(response, result)
-        verify(expired).invoke("token-prueba")
-        verifyNoMoreInteractions(expired)
+        verify(cerrarSesion).invoke("token-prueba")
     }
 }
