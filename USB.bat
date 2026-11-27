@@ -1,7 +1,11 @@
 @echo off
 setlocal
-powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; try { $api=Invoke-RestMethod 'http://127.0.0.1:8080/openapi/auth' -TimeoutSec 5; if (-not $api.paths.'/api/v1/auth/login') { throw 'Ruta de login no disponible' }; Write-Host 'API Gateway y ruta de login disponibles en el computador.' } catch { Write-Host 'Inicia primero practika-backend\iniciar-backend.bat y espera Backend listo.'; exit 1 }"
-if errorlevel 1 exit /b 1
+echo Esperando al Gateway y al servicio de autenticacion...
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $lastError=''; for ($attempt=0; $attempt -lt 15; $attempt++) { try { $api=Invoke-RestMethod 'http://127.0.0.1:8080/openapi/auth' -TimeoutSec 2; if (-not $api.paths.'/api/v1/auth/login') { throw 'El servidor responde, pero no publica la ruta de login esperada.' }; Write-Host 'API Gateway y ruta de login disponibles.'; exit 0 } catch { $lastError=$_.Exception.Message; Start-Sleep -Seconds 2 } }; Write-Host 'No se pudo comprobar el backend en http://127.0.0.1:8080/openapi/auth'; Write-Host ('Detalle: ' + $lastError); Write-Host 'Revisa la consola de start.bat, especialmente api-gateway y ms-auth.'; exit 1"
+if errorlevel 1 (
+  pause
+  exit /b 1
+)
 set "PRACTIKA_ADB=%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe"
 if defined ANDROID_SDK_ROOT set "PRACTIKA_ADB=%ANDROID_SDK_ROOT%\platform-tools\adb.exe"
 if defined ANDROID_HOME set "PRACTIKA_ADB=%ANDROID_HOME%\platform-tools\adb.exe"
