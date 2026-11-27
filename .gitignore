@@ -22,6 +22,7 @@ replay_pid*.log
 *.tmp
 *.apk
 *.apk.idsig
+*.aab
 
 # Documentación interna
 docs/
@@ -37,3 +38,10 @@ signing.properties
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Utilidades locales
+*.ps1
+*.psm1
+*.psd1
+/Conectar-USB.bat
+/Limpiar-Basura.bat
